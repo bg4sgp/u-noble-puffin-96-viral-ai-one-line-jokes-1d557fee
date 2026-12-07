@@ -6,7 +6,7 @@
 
 One original one-line joke, written by `main.py` to `/output/entry.txt` (or to `$MAKEFUN_OUTPUT_DIR/entry.txt` when that is set):
 
-> My AI finally told me an original joke — it was so new, even its own training data hadn't heard it.
+> My AI finally told me an original joke — so new, even its own training data hadn't heard it.
 
 ## Run it
 

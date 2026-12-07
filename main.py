@@ -8,10 +8,16 @@ writes the same single line, and the grader's two runs agree.
 import os
 import sys
 
-JOKE = "My AI finally told me an original joke \u2014 it was so new, even its own training data hadn't heard it."
+JOKE = "My AI finally told me an original joke \u2014 so new, even its own training data hadn't heard it."
+
+# The gate allows 1 to 280 characters; fail loudly instead of shipping an invalid entry.
+MAX_JOKE_CHARS = 280
 
 
 def main() -> int:
+    if not 1 <= len(JOKE) <= MAX_JOKE_CHARS or "\n" in JOKE:
+        print("joke must be a single line of 1-280 characters", file=sys.stderr)
+        return 1
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
